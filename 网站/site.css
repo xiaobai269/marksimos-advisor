@@ -1,0 +1,170 @@
+/* A 公司小组网站 · 共用设计系统（主页、入门页、每轮方案页都引用这一份）
+   方向：一份打印出来的作战简报。白纸、石墨黑字、细线分节，不套卡片框。
+   全站只有一个强调色（朱砂红），只标三件事：我们（A 公司）、推荐 / 进行中、和上期不同的数字。
+   字体只用系统字体：组员在国内，不加载任何外网字体。
+   颜色用变量 + prefers-color-scheme，不用 light-dark()：旧版手机浏览器不认它，会整页没颜色。
+   深色跟随系统；给 <html> 加 data-theme="light|dark" 可以强制。 */
+
+/* ---------- 基础值 ---------- */
+:root{
+  color-scheme:light;
+  --paper:#fbfaf8;        /* 页面底色 */
+  --ink:#1a1b1e;          /* 正文、标题 */
+  --ink-2:#45474d;        /* 次要正文 */
+  --ink-3:#66686e;        /* 注释、表头、日期 */
+  --rule:#e5e3de;         /* 细分隔线 */
+  --rule-2:#c4c1ba;       /* 较重的线、控件边框 */
+  --wash:#f1efeb;         /* 中性底（条形图轨道、提示块） */
+  --bar:#8b8882;          /* 中性条形 */
+  --accent:#bf3519;       /* 唯一的强调色 */
+  --accent-wash:#fae9e3;  /* 强调色的浅底：改动过的格子、我们这一行 */
+  --accent-faint:#fdf4f1; /* 更浅：推荐方案整列 */
+  --on-accent:#ffffff;
+  --shade:rgba(30,25,20,.16); /* 表格可横滑时边缘的阴影 */
+
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  --fs-xs:13px; --fs-sm:14px; --fs-base:16px; --fs-md:18px; --fs-lg:21px; --fs-xl:clamp(22px,2.4vw,26px); --fs-2xl:clamp(28px,3.8vw,40px);
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:clamp(48px,7vw,80px);
+  --r1:3px; --r2:6px;
+  --page:1080px;
+  --gutter:clamp(16px,4vw,40px);
+  --measure:42em;         /* 中文一行约 40 字 */
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    color-scheme:dark;
+    --paper:#141518; --ink:#e9e7e3; --ink-2:#c4c2bd; --ink-3:#9c9a95;
+    --rule:#2b2c30; --rule-2:#4a4b50; --wash:#202125; --bar:#7d7b77;
+    --accent:#ff7a5c; --accent-wash:#3b211b; --accent-faint:#22191a; --on-accent:#1c0d08;
+    --shade:rgba(0,0,0,.55);
+  }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#141518; --ink:#e9e7e3; --ink-2:#c4c2bd; --ink-3:#9c9a95;
+  --rule:#2b2c30; --rule-2:#4a4b50; --wash:#202125; --bar:#7d7b77;
+  --accent:#ff7a5c; --accent-wash:#3b211b; --accent-faint:#22191a; --on-accent:#1c0d08;
+  --shade:rgba(0,0,0,.55);
+}
+
+/* ---------- 页面 ---------- */
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:var(--rule-2) transparent;accent-color:var(--accent)}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs-base)/1.75 var(--font);overflow-x:hidden;font-variant-numeric:tabular-nums}
+::selection{background:var(--accent-wash);color:var(--ink)}
+.page{max-width:calc(var(--page) + 2 * var(--gutter));margin:0 auto;padding-inline:var(--gutter)}
+
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h1{font-size:var(--fs-2xl);line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 var(--s4)}
+h2{font-size:var(--fs-xl);line-height:1.3;font-weight:700;margin:0 0 var(--s4)}
+h3{font-size:var(--fs-md);line-height:1.4;font-weight:700;margin:var(--s5) 0 var(--s2)}
+h2 .topic{color:var(--ink-3)}  /* 标题里冒号前的话题词，让眼睛先抓到后半句的结论 */
+p{margin:0 0 var(--s3);max-width:var(--measure);text-wrap:pretty}
+ul,ol{margin:0 0 var(--s3);padding-left:1.25em;max-width:var(--measure)}
+li{margin-bottom:var(--s2)}
+li::marker{color:var(--ink-3)}
+b,strong{font-weight:700}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule-2);text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.lede{font-size:var(--fs-md);line-height:1.7;color:var(--ink-2);max-width:38em}
+.mute{color:var(--ink-3);font-size:var(--fs-sm);line-height:1.65}
+.note{color:var(--ink-3);font-size:var(--fs-sm);line-height:1.65;margin-top:var(--s3)}
+
+/* 顶栏：返回主页 + 数据截至哪天 */
+.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s1) var(--s5);flex-wrap:wrap;font-size:var(--fs-sm);padding-block:var(--s3);border-bottom:1px solid var(--rule)}
+.top a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none;font-weight:600}
+.top a:hover{text-decoration:underline}
+.top span{color:var(--ink-3)}
+
+/* 页头 */
+.hero{padding-top:clamp(32px,6vw,72px);padding-bottom:var(--s5)}
+
+/* 章节导航：滚动时贴在顶部，手机上一行横滑 */
+.toc{position:sticky;top:0;z-index:5;background:var(--paper);border-block:1px solid var(--rule)}
+.toc .page{display:flex;gap:var(--s5);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.toc .page::-webkit-scrollbar{display:none}
+.toc a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--fs-sm);color:var(--ink-2);text-decoration:none;flex:none}
+.toc a:hover{color:var(--accent)}
+@media (max-width:700px){.toc .page{gap:var(--s4);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+
+/* 分节：每节上面一条细线，像打印报告的分节 */
+.sec{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--rule-2)}
+.sec.first{margin-top:var(--s6)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5) var(--s7)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s6)}
+.grid2>*>h2:first-child,.grid2>*>h3:first-child,.grid3>*>h3:first-child{margin-top:0}
+
+/* 强调块：每页最多一个，用来放「下一步去哪」 */
+.callout{background:var(--wash);border-radius:var(--r2);padding:var(--s5) clamp(16px,3vw,32px)}
+.callout h2{margin-bottom:var(--s3)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:var(--s2) var(--s5);margin-top:var(--s2);background:var(--accent);color:var(--on-accent);border-radius:var(--r1);font-weight:700;text-decoration:none}
+.go:hover{color:var(--on-accent);filter:brightness(1.08)}
+.go b{font-weight:inherit}
+
+/* 状态字：已完成 / 进行中 / 推荐。是文字，不是彩色药丸 */
+.tag{display:inline-block;font-size:var(--fs-xs);font-weight:700;line-height:1.5;padding:0 6px;border-radius:var(--r1);background:var(--accent);color:var(--on-accent);white-space:nowrap;vertical-align:.15em}
+.tag.gray{background:transparent;color:var(--ink-3);padding:0;font-weight:600}
+
+/* 数字一排：标签在上，数在下 */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--s4) var(--s5);margin:var(--s4) 0 var(--s5)}
+.kpi>div{border-top:1px solid var(--ink);padding-top:var(--s2);font-size:var(--fs-sm);color:var(--ink-3);line-height:1.5}
+.kpi strong{display:block;font-size:var(--fs-lg);line-height:1.35;color:var(--ink);margin:2px 0}
+.kpi .mute{font-size:var(--fs-xs)}
+
+/* ---------- 表格 ---------- */
+/* .tbl 包一层：太宽时横向滑动，左右边缘出现阴影提示还有内容 */
+.tbl{overflow-x:auto;margin:var(--s3) 0 0;-webkit-overflow-scrolling:touch;
+  background:
+    linear-gradient(90deg,var(--paper) 30%,transparent) left/32px 100% no-repeat local,
+    linear-gradient(270deg,var(--paper) 30%,transparent) right/32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,var(--shade),transparent) left/10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,var(--shade),transparent) right/10px 100% no-repeat scroll}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;line-height:1.6}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead th{font-size:var(--fs-xs);font-weight:600;color:var(--ink-3);border-bottom:1px solid var(--ink);vertical-align:bottom;white-space:nowrap;line-height:1.4}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small,th small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--ink-3)}
+tr.us td{background:var(--accent-wash);font-weight:700}
+tr.us td:first-child{color:var(--accent);padding-left:var(--s2)}
+.tbl .wide{min-width:16em}  /* 长文字列：手机上不被挤成一字一行 */
+
+/* .sticky：横滑时第一列（字段名、单品名）钉在左边 */
+.sticky th:first-child,.sticky td:first-child{position:sticky;left:0;z-index:1;background:var(--paper);padding-right:var(--s4)}
+.sticky tr.us td:first-child{background:var(--accent-wash)}
+
+/* .stack：手机上每一行变成一块，表头写在每个格子上方 */
+@media (max-width:640px){
+  table{font-size:var(--fs-sm)}
+  th,td{padding:8px 10px}
+  .stack table,.stack tbody,.stack tr,.stack td{display:block;width:auto}
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stack tr{padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+  .stack td{border:0;padding:3px 0}
+  .stack td:first-child{font-size:var(--fs-base);font-weight:700;padding-bottom:var(--s1)}
+  .stack td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:var(--fs-xs);color:var(--ink-3);font-weight:400}
+}
+
+/* 术语表 */
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0;max-width:56em}
+dt,dd{padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+dt{font-weight:700;padding-right:var(--s6)}
+dd{margin:0;color:var(--ink-2)}
+
+/* 页脚 */
+.foot{margin-top:var(--s8);padding-block:var(--s5) var(--s7);border-top:1px solid var(--rule);font-size:var(--fs-sm);color:var(--ink-3)}
+
+@media (max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  h3{font-size:17px}
+  dl{grid-template-columns:minmax(0,1fr)}
+  dt{border-bottom:0;padding-bottom:0}
+  dd{padding-top:2px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
