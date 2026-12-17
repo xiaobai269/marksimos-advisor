@@ -1,11 +1,12 @@
 // MarkSimos 一键抓取：在已登录的 https://www.marksimos.hcdlearning.com/home 页面里执行（Claude in Chrome 的 javascript_tool）。
 // 只发 GET 请求，不改任何决策。执行后会下载 marksimos_阶段{P-1}_公司{X}.json，再移到 轮次/第{P-1}轮/。
+// company_status_X / profitability_evolution_X 的 X 是报告所属阶段（= PERIOD-1），写死 _0 会拿到旧数据。
 // 每轮要改的只有 PERIOD：= 顶部导航「决策(阶段N)」里的 N（拿到的是截至阶段 N-1 的报告）。
-const SEMINAR = 17404, COMPANY_ID = 1, COMPANY = 'A', PERIOD = 1;
+const SEMINAR = 17404, COMPANY_ID = 1, COMPANY = 'A', PERIOD = 4;
 
 const base = `companyId=${COMPANY_ID}&decisionPeriod=${PERIOD}&period=${PERIOD}&seminarId=${SEMINAR}&updateAt=${Date.now()}`;
 const cached = [
-  'report/company_status_0', 'report/financial_report', 'report/profitability_evolution_0',
+  `report/company_status_${PERIOD - 1}`, 'report/financial_report', `report/profitability_evolution_${PERIOD - 1}`,
   'report/competitor_intelligence', 'report/segment_distribution', 'report/market_trends', 'report/market_indicators',
   'chart/inventoryReport', 'chart/marketShareInValue', 'chart/marketShareInVolume', 'chart/mindSpaceShare',
   'chart/shelfSpaceShare', 'chart/totalInvestment', 'chart/netProfitByCompanies', 'chart/returnOnInvestment',

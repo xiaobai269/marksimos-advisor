@@ -5,9 +5,14 @@
 import json, sys
 sys.stdout.reconfigure(encoding='utf-8')
 d = json.load(open(sys.argv[1], encoding='utf-8'))['data']
+# company_status_X / profitability_evolution_X 的 X 是报告阶段，统一映射成 _0 这个名字供下面使用
+for pre in ['report/company_status_', 'report/profitability_evolution_']:
+    ks = sorted((k for k in d if k.startswith(pre)), key=lambda k: int(k[len(pre):]))
+    if ks: d[pre + '0'] = d[ks[-1]]
+LAST = d['report/company_status_0'][0]['SKU'][0]['data'][-1]['period']
 seg = {1: '价敏', 2: '虚荣', 3: '适中', 4: '享受', 5: '极致', 6: '实用'}
 
-print('## SKU 阶段0（量为实际包装，百万包）')
+print('## SKU 阶段%d（' % LAST + '量为实际包装，百万包）')
 print('SKU|段|T/Q|份额%(前)|销量|零售购|经销购|产量|净价/std|价指|知名|加权分销|货架|V/期望|I/期望|缺货|厂存|经存(w)|零存(w)')
 for c in d['report/company_status_0']:
     for s in c['SKU']:
@@ -20,7 +25,7 @@ for c in d['report/company_status_0']:
             p['lostSalesVolumeDueToOOS'], p['inventoryVolumeAtManufacturer'], p['inventoryVolumeAtWholesalers'], p['stocksCoverAtWholesalersWeeks'],
             p['inventoryVolumeAtRetailers'], p['stocksCoverAtRetailersWeeks']))
 
-print('\n## 我方 SKU 4 期趋势')
+print('\n## 我方 SKU 各期趋势')
 for s in d['report/company_status_0'][0]['SKU']:
     print(s['SKUName'])
     for p in s['data']:
@@ -37,7 +42,7 @@ for k in ['chart/netProfitByCompanies', 'chart/marketSalesValue', 'chart/totalIn
     v = d[k]; print(k, v['companyNames'])
     for per, row in zip(v['periods'], v['chartData']): print('  P%d' % per, [round(x, 1) for x in row])
 
-print('\n## 财务报告（我方，阶段0，按品牌/单品）')
+print('\n## 财务报告（我方，阶段%d，' % LAST + '按品牌/单品）')
 fr = d['report/financial_report'][0]
 p0 = fr['periods'][-1]
 for b in p0['brands']:
@@ -45,7 +50,7 @@ for b in p0['brands']:
     for r in b['data']:
         print('  ', {k: (round(v, 2) if isinstance(v, float) else v) for k, v in r.items()})
 
-print('\n## 盈利变化（我方 SKU，阶段0）')
+print('\n## 盈利变化（我方 SKU，阶段%d）' % LAST)
 pe = d['report/profitability_evolution_0'][0]
 print(list(pe['SKU'][0].keys()))
 for s in pe['SKU']:
@@ -56,7 +61,7 @@ for b in pe['brand']:
     p = b['data'][-1]
     print('brand', b.get('brandName'), {k: round(p.get(k, 0), 2) for k in ['manufacturerSalesValue', 'grossProfit', 'advertising', 'tradeInvestment', 'salesForceCost', 'additionalTradeMarginCost', 'operatingProfit', 'netProfit']})
 
-print('\n## 品牌感知图 阶段0')
+print('\n## 品牌感知图 阶段%d' % LAST)
 for per in d['chart/perceptionMap']['periods'][-1:]:
     print(list(per.keys()))
     for cd in per['allCompanyData']:

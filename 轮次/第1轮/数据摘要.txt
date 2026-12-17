@@ -1,0 +1,168 @@
+## SKU 阶段1（量为实际包装，百万包）
+SKU|段|T/Q|份额%(前)|销量|零售购|经销购|产量|净价/std|价指|知名|加权分销|货架|V/期望|I/期望|缺货|厂存|经存(w)|零存(w)
+APONE_1|价敏|4/4|4.93(7.52)|126.6|140.5|166.8|244.2|6.61|22|53|95|3.7|16.2/25|21.5/26|0.0|77.4|26.3(2.4)|21.4(2.2)
+APONE_2|虚荣|4/6|1.88(1.69)|74.6|74.0|82.0|0.0|8.55|45|51|96|3.8|20.1/26|26.0/50|0.0|24.9|24.6(4.3)|10.5(1.8)
+APONE_3|适中|4/5|3.15(4.33)|77.0|64.0|46.1|97.7|6.95|27|52|90|3.6|19.1/35|22.8/32|0.0|51.6|14.4(2.9)|12.6(2.1)
+ACOOP_1|极致|7/9|4.40(4.19)|29.4|29.0|28.5|19.2|12.71|91|52|96|3.8|30.8/58|40.3/58|0.0|7.9|6.5(2.9)|4.3(1.9)
+AOLIV_1|享受|7/8|2.63(1.19)|42.2|38.8|33.7|33.7|10.58|65|49|96|3.8|30.3/36|37.6/39|0.0|0.0|0.0(0.0)|0.4(0.1)
+AOLIV_2|实用|7/9|1.95(1.14)|28.9|26.0|25.0|15.3|11.47|74|47|93|3.7|35.0/57|38.8/35|0.0|0.0|4.6(2.3)|0.3(0.2)
+BOBOB_1|享受|5/6|1.99(1.43)|39.9|44.0|47.0|9.9|8.47|43|49|99|3.9|21.7/36|25.8/39|0.0|11.9|12.1(3.6)|8.8(2.9)
+BOBOB_2|适中|5/4|3.23(4.76)|39.6|40.0|29.6|95.4|6.92|26|49|99|3.9|16.7/35|21.6/32|0.0|69.7|7.6(2.5)|8.0(2.6)
+BOBOB_3|适中|5/4|3.14(4.66)|152.5|155.0|183.0|249.0|7.00|26|49|99|3.9|16.7/35|23.7/32|0.0|66.0|28.0(2.3)|21.8(1.9)
+BSOFE_1|极致|7/9|10.16(4.87)|117.2|106.2|89.1|80.6|14.71|100|78|96|3.8|39.8/58|50.8/58|14.2|0.0|0.0(0.0)|0.0(0.0)
+BJUNE_1|价敏|1/1|4.02(1.93)|78.4|73.1|64.8|64.8|4.35|11|38|17|1.3|10.0/25|10.9/26|7.7|0.0|0.0(0.0)|0.0(0.0)
+BJUNE_2|虚荣|3/3|2.49(2.61)|60.4|54.0|46.0|104.9|7.02|27|45|96|3.8|10.2/26|15.0/50|0.0|58.9|14.5(3.5)|8.7(1.9)
+CASAH_1|适中|6/6|0.79(0.91)|14.9|15.0|16.0|19.1|8.98|49|49|21|1.4|22.2/35|26.6/32|0.0|50.5|6.8(5.9)|1.9(1.6)
+CASAH_2|享受|4/5|1.92(1.95)|20.8|20.0|17.0|23.8|7.85|36|54|71|3.0|19.7/36|23.8/39|0.0|32.4|4.3(2.8)|3.1(1.9)
+CASAH_3|价敏|1/1|3.91(5.54)|195.9|146.0|88.0|286.2|6.78|24|54|99|3.9|11.1/25|18.3/26|0.0|198.2|51.3(4.6)|26.5(1.8)
+CEEKE_1|享受|5/6|2.81(4.31)|37.4|32.5|15.9|67.0|6.38|29|46|92|3.6|21.1/36|24.4/39|0.1|51.2|10.7(4.3)|8.5(3.0)
+CEEKE_2|享受|5/5|1.39(1.45)|13.4|14.0|13.0|28.5|8.82|46|46|92|3.7|18.0/36|23.8/39|0.0|48.2|3.2(2.9)|0.0(0.0)
+CCHIN_1|实用|7/8|4.42(3.76)|58.0|59.0|59.0|14.8|12.94|96|45|93|3.7|32.1/57|39.1/35|0.0|17.1|14.6(3.2)|9.5(2.1)
+DOPOL_1|享受|4/5|1.37(2.44)|35.1|26.0|18.0|57.5|6.65|27|43|20|1.4|17.4/36|24.3/39|0.0|39.5|14.9(7.5)|10.8(4.0)
+DOPOL_2|享受|6/7|2.30(6.83)|25.7|21.8|22.0|67.6|7.61|68|47|99|3.9|23.4/36|29.1/39|0.0|47.7|3.5(2.1)|11.1(5.6)
+DOREX_1|价敏|1/2|3.46(1.96)|111.9|99.6|82.7|78.2|5.25|16|35|28|1.6|10.0/25|10.0/26|18.1|0.0|0.0(0.0)|0.0(0.0)
+DOREX_2|适中|1/1|4.31(3.39)|248.1|234.0|191.7|191.5|5.90|21|41|97|3.8|10.0/35|10.0/32|11.7|0.0|27.0(1.5)|23.3(1.2)
+DOYAL_1|极致|7/9|3.93(4.10)|58.1|59.0|55.0|47.9|11.47|76|53|94|3.7|31.8/58|42.1/58|0.0|13.0|14.0(3.1)|9.9(2.2)
+DOYAL_2|实用|7/8|5.63(3.71)|76.3|89.0|96.8|47.9|12.52|88|53|96|3.8|32.2/57|39.3/35|0.0|0.0|19.8(2.9)|19.1(3.3)
+EASHA_1|极致|7/9|3.74(3.82)|25.4|24.5|24.0|23.9|12.51|88|45|93|3.7|30.7/58|39.4/58|0.0|14.4|5.5(2.9)|3.4(1.7)
+EOSAK_1|价敏|1/1|6.69(6.14)|220.5|214.8|209.2|209.2|5.15|11|38|92|3.7|10.0/25|10.0/26|62.7|0.0|0.0(0.0)|0.0(0.0)
+EOSAK_2|价敏|1/2|4.18(2.27)|113.1|114.7|97.3|62.2|6.27|21|42|99|3.9|10.0/25|10.0/26|0.4|0.0|0.0(0.0)|10.7(1.2)
+EOPPO_1|享受|5/5|0.45(0.66)|9.4|9.0|12.5|19.1|8.13|51|52|17|1.3|15.8/36|24.3/39|0.0|6.5|7.4(10.7)|4.4(6.0)
+EOPPO_2|享受|5/5|2.36(3.97)|26.9|26.5|12.8|28.7|7.44|32|57|99|3.9|17.5/36|22.3/39|0.0|19.8|5.2(2.6)|5.2(2.5)
+EOPPO_3|适中|3/3|2.35(2.45)|109.3|106.2|106.2|106.2|7.31|30|56|88|3.5|11.1/35|19.5/32|0.0|0.0|0.0(0.0)|11.7(1.4)
+
+## 我方 SKU 各期趋势
+APONE_1
+  P-3 份额6.31 销量151.1 净价6.56 知名56 V15.6/20 I20.8/20 缺货0.0 产183.9 经销购183.9 厂存0.0 经存33.3 零存31.1
+  P-2 份额10.19 销量254.2 净价6.44 知名55 V15.9/21 I20.7/22 缺货8.7 产189.8 经销购189.8 厂存0.0 经存0.0 零存0.0
+  P-1 份额7.38 销量184.6 净价6.53 知名52 V15.4/22 I20.9/23 缺货30.4 产194.2 经销购194.2 厂存0.0 经存0.0 零存9.6
+  P0 份额7.52 销量193.3 净价6.48 知名53 V16.0/24 I21.0/24 缺货0.0 产191.3 经销购191.3 厂存0.0 经存0.0 零存7.6
+  P1 份额4.93 销量126.6 净价6.61 知名53 V16.2/25 I21.5/26 缺货0.0 产244.2 经销购166.8 厂存77.4 经存26.3 零存21.4
+APONE_2
+  P-3 份额1.76 销量65.5 净价8.46 知名55 V19.9/20 I25.2/30 缺货0.0 产91.6 经销购70.4 厂存28.2 经存20.6 零存7.4
+  P-2 份额1.69 销量63.5 净价8.56 知名54 V19.9/21 I25.5/35 缺货0.0 产91.6 经销购56.0 厂存63.8 经存14.6 零存5.8
+  P-1 份额1.77 销量67.3 净价8.58 知名54 V19.4/22 I25.9/40 缺货0.0 产91.6 经销购82.0 厂存73.3 经存22.6 零存12.6
+  P0 份额1.69 销量65.4 净价8.59 知名54 V19.5/24 I26.2/45 缺货0.0 产91.6 经销购58.0 厂存106.9 经存16.6 零存11.1
+  P1 份额1.88 销量74.6 净价8.55 知名51 V20.1/26 I26.0/50 缺货0.0 产0.0 经销购82.0 厂存24.9 经存24.6 零存10.5
+APONE_3
+  P-3 份额4.95 销量111.1 净价7.01 知名56 V18.1/20 I22.5/30 缺货0.0 产115.4 经销购115.4 厂存0.0 经存1.1 零存23.4
+  P-2 份额5.05 销量116.1 净价6.99 知名55 V18.2/21 I22.9/35 缺货0.0 产115.8 经销购115.8 厂存0.0 经存0.0 零存24.2
+  P-1 份额4.00 销量92.7 净价7.06 知名53 V18.2/22 I23.0/40 缺货0.0 产114.9 经销购114.9 厂存0.0 经存28.5 零存18.0
+  P0 份额4.33 销量103.5 净价6.97 知名53 V18.3/24 I23.3/45 缺货0.3 产114.9 经销购114.9 厂存0.0 经存32.4 零存25.6
+  P1 份额3.15 销量77.0 净价6.95 知名52 V19.1/35 I22.8/32 缺货0.0 产97.7 经销购46.1 厂存51.6 经存14.4 零存12.6
+ACOOP_1
+  P-3 份额3.39 销量21.5 净价12.41 知名53 V31.0/41 I39.2/41 缺货0.0 产28.6 经销购21.8 厂存14.3 经存4.5 零存3.0
+  P-2 份额3.78 销量24.6 净价12.38 知名51 V31.0/44 I39.3/44 缺货0.0 产28.6 经销购28.0 厂存14.9 经存7.5 零存3.4
+  P-1 份额4.04 销量26.2 净价12.59 知名51 V30.1/48 I39.5/48 缺货0.0 产28.6 经销购26.0 厂存17.5 经存6.0 零存4.7
+  P0 份额4.19 销量28.0 净价12.43 知名50 V30.7/53 I39.4/53 缺货0.0 产28.6 经销购29.0 厂存17.2 经存7.0 零存4.7
+  P1 份额4.40 销量29.4 净价12.71 知名52 V30.8/58 I40.3/58 缺货0.0 产19.2 经销购28.5 厂存7.9 经存6.5 零存4.3
+AOLIV_1
+  P-3 份额1.82 销量30.3 净价9.42 知名46 V20.6/26 I28.4/24 缺货0.7 产30.8 经销购30.8 厂存0.0 经存0.0 零存0.5
+  P-2 份额1.79 销量30.6 净价9.41 知名45 V20.8/27 I28.9/26 缺货0.0 产30.5 经销购30.5 厂存0.0 经存0.0 零存0.3
+  P-1 份额1.68 销量29.2 净价9.40 知名45 V21.2/29 I29.0/28 缺货0.0 产30.2 经销购30.2 厂存0.0 经存0.0 零存1.4
+  P0 份额1.19 销量21.0 净价9.42 知名44 V19.0/32 I28.0/30 缺货0.0 产28.6 经销购28.6 厂存0.0 经存5.1 零存3.8
+  P1 份额2.63 销量42.2 净价10.58 知名49 V30.3/36 I37.6/39 缺货0.0 产33.7 经销购33.7 厂存0.0 经存0.0 零存0.4
+AOLIV_2
+  P-3 份额1.53 销量22.5 净价10.66 知名45 V22.2/26 I30.1/24 缺货0.1 产24.2 经销购24.2 厂存0.0 经存0.0 零存1.7
+  P-2 份额1.26 销量19.0 净价10.68 知名42 V22.4/27 I30.6/26 缺货0.0 产22.9 经销购22.9 厂存0.0 经存1.5 零存4.0
+  P-1 份额0.97 销量15.0 净价10.56 知名42 V22.7/29 I30.6/28 缺货0.0 产22.9 经销购19.1 厂存3.8 经存5.6 零存4.0
+  P0 份额1.14 销量17.8 净价10.67 知名43 V23.9/32 I30.4/30 缺货0.0 产22.9 经销购17.0 厂存9.7 经存5.6 零存3.2
+  P1 份额1.95 销量28.9 净价11.47 知名47 V35.0/57 I38.8/35 缺货0.0 产15.3 经销购25.0 厂存0.0 经存4.6 零存0.3
+
+## 公司层面
+A P-3:份额19.76 P-2:份额23.78 P-1:份额19.83 P0:份额20.06 P1:份额18.94
+B P-3:份额21.73 P-2:份额20.15 P-1:份额23.31 P0:份额20.26 P1:份额25.04
+C P-3:份额21.00 P-2:份额18.72 P-1:份额16.94 P0:份额17.93 P1:份额15.24
+D P-3:份额19.73 P-2:份额19.18 P-1:份额21.21 P0:份额22.43 P1:份额21.00
+E P-3:份额17.79 P-2:份额18.16 P-1:份额18.71 P0:份额19.31 P1:份额19.77
+chart/netProfitByCompanies ['A', 'B', 'C', 'D', 'E']
+  P-3 [542.3, 537.7, 501.1, 462.8, 407.1]
+  P-2 [555.5, 514.1, 480.0, 524.8, 392.6]
+  P-1 [566.7, 553.5, 348.7, 535.9, 466.1]
+  P0 [514.1, 586.8, 488.7, 625.4, 436.4]
+  P1 [253.7, 98.2, 126.1, 462.9, 379.9]
+chart/marketSalesValue ['A', 'B', 'C', 'D', 'E']
+  P-3 [3107.4, 3417.8, 3302.5, 3102.7, 2798.9]
+  P-2 [3820.3, 3236.9, 3007.6, 3080.6, 2916.6]
+  P-1 [3242.6, 3812.7, 2770.7, 3469.5, 3060.4]
+  P0 [3339.3, 3372.2, 2983.8, 3734.0, 3214.3]
+  P1 [3218.4, 4277.6, 2595.0, 3575.8, 3371.9]
+chart/totalInvestment ['A', 'B', 'C', 'D', 'E']
+  P-3 [424.9, 414.3, 428.6, 422.8, 417.5]
+  P-2 [446.8, 419.3, 429.8, 429.2, 427.4]
+  P-1 [442.0, 435.7, 432.2, 443.6, 437.9]
+  P0 [451.9, 437.2, 443.3, 457.2, 448.5]
+  P1 [583.4, 957.2, 474.1, 603.9, 588.5]
+
+## 财务报告（我方，阶段1，按品牌/单品）
+# APONE
+   {'SKUName': '_1 Normal Pack', 'salesValue': 805.39, 'changeVersusPreviousPeriodSalesValue': -12.81, 'shareInBrandTotalSalesValue': 62.4, 'costOfGoodsSold': -404.6, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': -11.27, 'totalMaterialCosts': -415.87, 'grossProfit': 389.52, 'changeVersusPreviousPeriodGrossProfit': -15.96, 'grossProfitMargin': 48.36, 'shareInBrandGrossProfitLosses': 62.76, 'advertising': -22, 'consumerPromotionsCost': 0, 'tradeInvestment': -28, 'salesForceCost': -44.93, 'additionalTradeMarginCost': -16.75, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -111.68, 'tradeAndMarketingExpensesAsAPercentageOfSales': 13.87, 'shareOfTradeAndMarketingExpensesInBrandTotal': 47.95, 'generalExpenses': -74.85, 'amortisation': -21.92, 'operatingProfit': 181.07, 'changeVersusPreviousPeriodOperatingProfit': -42.29, 'operatingProfitMargin': 22.48, 'shareInBrandOperatingProfitLosses': 77.81, 'interests': 3.34, 'taxes': -22.94, 'exceptionalCostsProfits': 0, 'netProfit': 161.48, 'changeVersusPreviousPeriodNetProfit': -40.95, 'netProfitMargin': 20.05, 'shareInBrandNetProfitLosses': 80.19, 'productionCost': 592.48, 'inventoryValue': 187.88}
+   {'SKUName': '_2 Small Pack', 'salesValue': 251.48, 'changeVersusPreviousPeriodSalesValue': 41.38, 'shareInBrandTotalSalesValue': 19.48, 'costOfGoodsSold': -119.57, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': -2.18, 'totalMaterialCosts': -121.75, 'grossProfit': 129.73, 'changeVersusPreviousPeriodGrossProfit': 53.82, 'grossProfitMargin': 51.59, 'shareInBrandGrossProfitLosses': 20.9, 'advertising': -10, 'consumerPromotionsCost': -3, 'tradeInvestment': -15, 'salesForceCost': -14.03, 'additionalTradeMarginCost': -6.44, 'volumeDiscountCost': -5.03, 'totalTradeAndMarketingExpenses': -53.5, 'tradeAndMarketingExpensesAsAPercentageOfSales': 21.27, 'shareOfTradeAndMarketingExpensesInBrandTotal': 22.97, 'generalExpenses': -23.37, 'amortisation': -6.84, 'operatingProfit': 46.02, 'changeVersusPreviousPeriodOperatingProfit': 97.9, 'operatingProfitMargin': 18.3, 'shareInBrandOperatingProfitLosses': 19.78, 'interests': 1.04, 'taxes': -7.16, 'exceptionalCostsProfits': 0, 'netProfit': 39.9, 'changeVersusPreviousPeriodNetProfit': 157.53, 'netProfitMargin': 15.87, 'shareInBrandNetProfitLosses': 19.81, 'productionCost': 0, 'inventoryValue': 36.33}
+   {'SKUName': '_3 Normal Pack', 'salesValue': 233.78, 'changeVersusPreviousPeriodSalesValue': -59.93, 'shareInBrandTotalSalesValue': 18.11, 'costOfGoodsSold': -123.99, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': -8.34, 'totalMaterialCosts': -132.34, 'grossProfit': 101.44, 'changeVersusPreviousPeriodGrossProfit': -63.36, 'grossProfitMargin': 43.39, 'shareInBrandGrossProfitLosses': 16.34, 'advertising': -18, 'consumerPromotionsCost': 0, 'tradeInvestment': -26, 'salesForceCost': -13.04, 'additionalTradeMarginCost': -10.7, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -67.74, 'tradeAndMarketingExpensesAsAPercentageOfSales': 28.98, 'shareOfTradeAndMarketingExpensesInBrandTotal': 29.08, 'generalExpenses': -21.73, 'amortisation': -6.36, 'operatingProfit': 5.62, 'changeVersusPreviousPeriodOperatingProfit': -96.48, 'operatingProfitMargin': 2.4, 'shareInBrandOperatingProfitLosses': 2.41, 'interests': 0.97, 'taxes': -6.66, 'exceptionalCostsProfits': 0, 'netProfit': -0.07, 'changeVersusPreviousPeriodNetProfit': -100.05, 'netProfitMargin': -0.03, 'shareInBrandNetProfitLosses': -100, 'productionCost': 263.0, 'inventoryValue': 139.01}
+   {'SKUName': 'Brand Total', 'salesValue': 1290.65, 'changeVersusPreviousPeriodSalesValue': -23.4, 'shareInBrandTotalSalesValue': 0, 'costOfGoodsSold': -648.16, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': -21.79, 'totalMaterialCosts': -669.95, 'grossProfit': 620.69, 'changeVersusPreviousPeriodGrossProfit': -24.74, 'grossProfitMargin': 48.09, 'shareInBrandGrossProfitLosses': 0, 'advertising': -50, 'consumerPromotionsCost': -3, 'tradeInvestment': -69, 'salesForceCost': -72, 'additionalTradeMarginCost': -33.89, 'volumeDiscountCost': -5.03, 'totalTradeAndMarketingExpenses': -232.92, 'tradeAndMarketingExpensesAsAPercentageOfSales': 18.05, 'shareOfTradeAndMarketingExpensesInBrandTotal': 0, 'generalExpenses': -119.95, 'amortisation': -35.12, 'operatingProfit': 232.71, 'changeVersusPreviousPeriodOperatingProfit': -53.13, 'operatingProfitMargin': 18.03, 'shareInBrandOperatingProfitLosses': 0, 'interests': 5.35, 'taxes': -36.76, 'exceptionalCostsProfits': 0, 'netProfit': 201.31, 'changeVersusPreviousPeriodNetProfit': -52.41, 'netProfitMargin': 15.6, 'shareInBrandNetProfitLosses': 0, 'productionCost': 855.49, 'inventoryValue': 363.23}
+# ACOOP
+   {'SKUName': '_1 Large Pack', 'salesValue': 502.33, 'changeVersusPreviousPeriodSalesValue': -1.72, 'shareInBrandTotalSalesValue': 100, 'costOfGoodsSold': -256.09, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': -4.28, 'totalMaterialCosts': -260.37, 'grossProfit': 241.96, 'changeVersusPreviousPeriodGrossProfit': -0.66, 'grossProfitMargin': 48.17, 'shareInBrandGrossProfitLosses': 100, 'advertising': -30, 'consumerPromotionsCost': 0, 'tradeInvestment': -25, 'salesForceCost': -28, 'additionalTradeMarginCost': -14.93, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -97.93, 'tradeAndMarketingExpensesAsAPercentageOfSales': 19.49, 'shareOfTradeAndMarketingExpensesInBrandTotal': 100, 'generalExpenses': -46.68, 'amortisation': -13.67, 'operatingProfit': 83.68, 'changeVersusPreviousPeriodOperatingProfit': -29.78, 'operatingProfitMargin': 16.66, 'shareInBrandOperatingProfitLosses': 100, 'interests': 2.08, 'taxes': -14.31, 'exceptionalCostsProfits': 0, 'netProfit': 71.46, 'changeVersusPreviousPeriodNetProfit': -26.23, 'netProfitMargin': 14.23, 'shareInBrandNetProfitLosses': 100, 'productionCost': 174.04, 'inventoryValue': 71.36}
+   {'SKUName': 'Brand Total', 'salesValue': 502.33, 'changeVersusPreviousPeriodSalesValue': -1.72, 'shareInBrandTotalSalesValue': 0, 'costOfGoodsSold': -256.09, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': -4.28, 'totalMaterialCosts': -260.37, 'grossProfit': 241.96, 'changeVersusPreviousPeriodGrossProfit': -0.66, 'grossProfitMargin': 48.17, 'shareInBrandGrossProfitLosses': 0, 'advertising': -30, 'consumerPromotionsCost': 0, 'tradeInvestment': -25, 'salesForceCost': -28, 'additionalTradeMarginCost': -14.93, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -97.93, 'tradeAndMarketingExpensesAsAPercentageOfSales': 19.49, 'shareOfTradeAndMarketingExpensesInBrandTotal': 0, 'generalExpenses': -46.68, 'amortisation': -13.67, 'operatingProfit': 83.68, 'changeVersusPreviousPeriodOperatingProfit': -29.78, 'operatingProfitMargin': 16.66, 'shareInBrandOperatingProfitLosses': 0, 'interests': 2.08, 'taxes': -14.31, 'exceptionalCostsProfits': 0, 'netProfit': 71.46, 'changeVersusPreviousPeriodNetProfit': -26.23, 'netProfitMargin': 14.23, 'shareInBrandNetProfitLosses': 0, 'productionCost': 174.04, 'inventoryValue': 71.36}
+# AOLIV
+   {'SKUName': '_1 Normal Pack', 'salesValue': 242.31, 'changeVersusPreviousPeriodSalesValue': 26.43, 'shareInBrandTotalSalesValue': 55.83, 'costOfGoodsSold': -143.6, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': 0, 'totalMaterialCosts': -143.6, 'grossProfit': 98.71, 'changeVersusPreviousPeriodGrossProfit': 0.41, 'grossProfitMargin': 40.74, 'shareInBrandGrossProfitLosses': 53.02, 'advertising': -25, 'consumerPromotionsCost': 0, 'tradeInvestment': -22, 'salesForceCost': -23.45, 'additionalTradeMarginCost': -8.93, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -79.38, 'tradeAndMarketingExpensesAsAPercentageOfSales': 32.76, 'shareOfTradeAndMarketingExpensesInBrandTotal': 55.68, 'generalExpenses': -22.52, 'amortisation': -6.59, 'operatingProfit': -9.78, 'changeVersusPreviousPeriodOperatingProfit': -194.85, 'operatingProfitMargin': -4.04, 'shareInBrandOperatingProfitLosses': -100, 'interests': 1.0, 'taxes': -6.9, 'exceptionalCostsProfits': 0, 'netProfit': -15.67, 'changeVersusPreviousPeriodNetProfit': -904.47, 'netProfitMargin': -6.47, 'shareInBrandNetProfitLosses': -82.14, 'productionCost': 143.6, 'inventoryValue': 0}
+   {'SKUName': '_2 Normal Pack', 'salesValue': 191.67, 'changeVersusPreviousPeriodSalesValue': 48.07, 'shareInBrandTotalSalesValue': 44.17, 'costOfGoodsSold': -104.21, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': 0, 'totalMaterialCosts': -104.21, 'grossProfit': 87.46, 'changeVersusPreviousPeriodGrossProfit': 30.92, 'grossProfitMargin': 45.63, 'shareInBrandGrossProfitLosses': 46.98, 'advertising': -20, 'consumerPromotionsCost': 0, 'tradeInvestment': -18, 'salesForceCost': -18.55, 'additionalTradeMarginCost': -6.63, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -63.18, 'tradeAndMarketingExpensesAsAPercentageOfSales': 32.96, 'shareOfTradeAndMarketingExpensesInBrandTotal': 44.32, 'generalExpenses': -17.81, 'amortisation': -5.22, 'operatingProfit': 1.25, 'changeVersusPreviousPeriodOperatingProfit': 0, 'operatingProfitMargin': 0.65, 'shareInBrandOperatingProfitLosses': 100, 'interests': 0.79, 'taxes': -5.46, 'exceptionalCostsProfits': 0, 'netProfit': -3.41, 'changeVersusPreviousPeriodNetProfit': 0, 'netProfitMargin': -1.78, 'shareInBrandNetProfitLosses': -17.86, 'productionCost': 69.68, 'inventoryValue': 0}
+   {'SKUName': 'Brand Total', 'salesValue': 433.98, 'changeVersusPreviousPeriodSalesValue': 35.15, 'shareInBrandTotalSalesValue': 0, 'costOfGoodsSold': -247.81, 'obsoleteGoodsCost': 0, 'discontinuedGoodsCost': 0, 'inventoryHoldingCost': 0, 'totalMaterialCosts': -247.81, 'grossProfit': 186.17, 'changeVersusPreviousPeriodGrossProfit': 12.75, 'grossProfitMargin': 42.9, 'shareInBrandGrossProfitLosses': 0, 'advertising': -45, 'consumerPromotionsCost': 0, 'tradeInvestment': -40, 'salesForceCost': -42, 'additionalTradeMarginCost': -15.55, 'volumeDiscountCost': 0, 'totalTradeAndMarketingExpenses': -142.55, 'tradeAndMarketingExpensesAsAPercentageOfSales': 32.85, 'shareOfTradeAndMarketingExpensesInBrandTotal': 0, 'generalExpenses': -40.33, 'amortisation': -11.81, 'operatingProfit': -8.52, 'changeVersusPreviousPeriodOperatingProfit': -203.37, 'operatingProfitMargin': -1.96, 'shareInBrandOperatingProfitLosses': 0, 'interests': 1.8, 'taxes': -12.36, 'exceptionalCostsProfits': 0, 'netProfit': -19.08, 'changeVersusPreviousPeriodNetProfit': 0, 'netProfitMargin': -4.4, 'shareInBrandNetProfitLosses': 0, 'productionCost': 213.28, 'inventoryValue': 0}
+
+## 盈利变化（我方 SKU，阶段1）
+['SKUID', 'data', 'SKUName', 'PackSize']
+APONE_1 {'manufacturerSalesValue': 805.39, 'costOfGoodsSold': -404.6, 'grossProfit': 389.52, 'advertising': -22, 'tradeInvestment': -28, 'salesForceCost': -44.93, 'additionalTradeMarginCost': -16.75, 'operatingProfit': 181.07, 'netProfit': 161.48, 'averageManufacturerPrice': 4.83, 'averageProductionCost': 2.43, 'averageNetMarketPrice': 6.61, 'grossProfitMargin': 48.36}
+APONE_2 {'manufacturerSalesValue': 251.48, 'costOfGoodsSold': -119.57, 'grossProfit': 129.73, 'advertising': -10, 'tradeInvestment': -15, 'salesForceCost': -14.03, 'additionalTradeMarginCost': -6.44, 'operatingProfit': 46.02, 'netProfit': 39.9, 'averageManufacturerPrice': 3.07, 'averageProductionCost': 1.46, 'averageNetMarketPrice': 4.28, 'grossProfitMargin': 51.59}
+APONE_3 {'manufacturerSalesValue': 233.78, 'costOfGoodsSold': -123.99, 'grossProfit': 101.44, 'advertising': -18, 'tradeInvestment': -26, 'salesForceCost': -13.04, 'additionalTradeMarginCost': -10.7, 'operatingProfit': 5.62, 'netProfit': -0.07, 'averageManufacturerPrice': 5.08, 'averageProductionCost': 2.69, 'averageNetMarketPrice': 6.95, 'grossProfitMargin': 43.39}
+ACOOP_1 {'manufacturerSalesValue': 502.33, 'costOfGoodsSold': -256.09, 'grossProfit': 241.96, 'advertising': -30, 'tradeInvestment': -25, 'salesForceCost': -28, 'additionalTradeMarginCost': -14.93, 'operatingProfit': 83.68, 'netProfit': 71.46, 'averageManufacturerPrice': 17.63, 'averageProductionCost': 8.99, 'averageNetMarketPrice': 25.41, 'grossProfitMargin': 48.17}
+AOLIV_1 {'manufacturerSalesValue': 242.31, 'costOfGoodsSold': -143.6, 'grossProfit': 98.71, 'advertising': -25, 'tradeInvestment': -22, 'salesForceCost': -23.45, 'additionalTradeMarginCost': -8.93, 'operatingProfit': -9.78, 'netProfit': -15.67, 'averageManufacturerPrice': 7.2, 'averageProductionCost': 4.27, 'averageNetMarketPrice': 10.58, 'grossProfitMargin': 40.74}
+AOLIV_2 {'manufacturerSalesValue': 191.67, 'costOfGoodsSold': -104.21, 'grossProfit': 87.46, 'advertising': -20, 'tradeInvestment': -18, 'salesForceCost': -18.55, 'additionalTradeMarginCost': -6.63, 'operatingProfit': 1.25, 'netProfit': -3.41, 'averageManufacturerPrice': 7.67, 'averageProductionCost': 4.17, 'averageNetMarketPrice': 11.47, 'grossProfitMargin': 45.63}
+brand APONE {'manufacturerSalesValue': 1290.65, 'grossProfit': 620.69, 'advertising': -50, 'tradeInvestment': -69, 'salesForceCost': -72, 'additionalTradeMarginCost': -33.89, 'operatingProfit': 232.71, 'netProfit': 201.31}
+brand ACOOP {'manufacturerSalesValue': 502.33, 'grossProfit': 241.96, 'advertising': -30, 'tradeInvestment': -25, 'salesForceCost': -28, 'additionalTradeMarginCost': -14.93, 'operatingProfit': 83.68, 'netProfit': 71.46}
+brand AOLIV {'manufacturerSalesValue': 433.98, 'grossProfit': 186.17, 'advertising': -45, 'tradeInvestment': -40, 'salesForceCost': -42, 'additionalTradeMarginCost': -15.55, 'operatingProfit': -8.52, 'netProfit': -19.08}
+
+## 品牌感知图 阶段1
+['period', 'allCompanyData']
+  A APONE I23.4 V18.4 []
+  A ACOOP I40.3 V30.8 []
+  A AOLIV I38.2 V32.6 []
+  B BOBOB I23.7 V18.4 []
+  B BSOFE I50.8 V39.8 []
+  B BJUNE I13.1 V10.1 []
+  C CASAH I22.8 V17.5 []
+  C CEEKE I24.1 V19.5 []
+  C CCHIN I39.1 V32.1 []
+  D DOPOL I26.8 V20.5 []
+  D DOREX I10.0 V10.0 []
+  D DOYAL I40.7 V32.0 []
+  E EASHA I39.4 V30.7 []
+  E EOSAK I10.0 V10.0 []
+  E EOPPO I22.0 V14.7 []
+ 细分点 ""
+
+## 细分领导者
+PriceSensitive [('EOSAK_1', 20.4), ('BJUNE_1', 10.7), ('DOREX_1', 8.2), ('APONE_1', 7.8), ('DOREX_2', 7.6)] periods: 5
+Pretenders [('APONE_1', 8.8), ('EOSAK_1', 8.3), ('DOREX_2', 8.2), ('BJUNE_1', 8.0), ('EOSAK_2', 7.9)] periods: 5
+Moderate [('APONE_1', 8.4), ('EOSAK_2', 7.2), ('CASAH_3', 6.9), ('DOREX_2', 6.3), ('BOBOB_2', 5.6)] periods: 5
+GoodLife [('BSOFE_1', 18.8), ('DOYAL_2', 12.0), ('CCHIN_1', 9.2), ('ACOOP_1', 8.6), ('DOYAL_1', 7.4)] periods: 5
+Ultimate [('BSOFE_1', 26.7), ('DOYAL_2', 8.4), ('ACOOP_1', 7.8), ('CCHIN_1', 6.9), ('DOYAL_1', 6.8)] periods: 5
+Pragmatic [('BSOFE_1', 12.6), ('DOYAL_2', 8.7), ('CCHIN_1', 7.2), ('ACOOP_1', 7.1), ('DOYAL_1', 6.4)] periods: 5
+
+## 增长指数
+chart/growthRateInVolume [0, 1, 2, 3, 4, 5, 6]
+  P-3 [100, 100, 100, 100, 100, 100, 100]
+  P-2 [102.6, 101.9, 102.8, 98.6, 101.9, 102.1, 101.6]
+  P-1 [103.9, 99.0, 103.3, 97.5, 103.9, 104.6, 102.1]
+  P0 [105.9, 101.2, 106.2, 98.0, 106.2, 107.8, 104.1]
+  P1 [113.3, 108.0, 110.4, 97.1, 106.3, 107.5, 107.6]
+chart/growthRateInValue [0, 1, 2, 3, 4, 5, 6]
+  P-3 [100, 100, 100, 100, 100, 100, 100]
+  P-2 [102.0, 101.5, 103.0, 102.8, 99.9, 101.9, 102.1]
+  P-1 [104.1, 99.6, 104.5, 106.5, 99.7, 103.5, 104.0]
+  P0 [106.1, 100.9, 105.9, 110.3, 98.5, 104.5, 105.8]
+  P1 [96.9, 99.3, 107.7, 121.0, 108.4, 111.9, 107.9]
+chart/netMarketPrice [0, 1, 2, 3, 4, 5, 6]
+  P-3 [100, 100, 100, 100, 100, 100, 100]
+  P-2 [99.4, 99.6, 100.2, 104.3, 98.0, 99.8, 100.5]
+  P-1 [100.2, 100.6, 101.2, 109.3, 96.0, 99.0, 101.8]
+  P0 [100.2, 99.7, 99.7, 112.5, 92.8, 96.9, 101.6]
+  P1 [85.5, 92.0, 97.6, 124.6, 102.0, 104.1, 100.3]

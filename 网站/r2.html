@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 2 轮决策建议</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="site.css">
+<style>
+/* 第 2 轮页专属。方案对比、切换按钮、决策表沿用 r1.html 的写法；新增低端价格战的前后对比条 */
+.sheet{display:grid;grid-template-columns:9.5em repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.sheet>div{padding:var(--s3) var(--s4);border-bottom:1px solid var(--rule)}
+.sheet .corner,.sheet .lab{padding-left:0}
+.sheet .hd{font-weight:700;font-size:var(--fs-md);line-height:1.35;padding-top:var(--s4)}
+.sheet .hd small{display:block;font-weight:400;font-size:var(--fs-sm);color:var(--ink-3)}
+.sheet .hd.rec{box-shadow:inset 0 3px 0 var(--accent)}
+.sheet .rec{background:var(--accent-faint)}
+.sheet .lab{font-size:var(--fs-sm);color:var(--ink-3);font-weight:600;line-height:1.5}
+.sheet .tag{margin-left:var(--s2)}
+.rb{position:relative;height:10px;background:var(--wash);border-radius:2px;margin:6px 0}
+.rb i{position:absolute;top:0;bottom:0;background:var(--bar);border-radius:2px}
+.rec .rb i{background:var(--accent)}
+.rb b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink)}
+.rv{font-size:15px}
+.rv em{font-style:normal;font-weight:700}
+
+.tabs{display:inline-flex;flex-wrap:wrap;margin:var(--s2) 0 var(--s4);border:1px solid var(--rule-2);border-radius:var(--r2);padding:3px;gap:3px}
+.tabs button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:var(--s1) var(--s4);border:0;background:transparent;color:var(--ink-2);border-radius:var(--r1);cursor:pointer}
+.tabs button:hover{background:var(--wash);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+td.chg{background:var(--accent-wash);font-weight:700}
+td.chg small{font-weight:400}
+.sku th:first-child,.sku td:first-child{white-space:nowrap}
+.sku thead th{color:var(--ink);font-size:var(--fs-sm);font-weight:700}
+.sku thead th small{font-weight:400}
+.mini td:first-child{color:var(--ink-2)}
+#plan .sku-h{margin-top:var(--s6)}
+#plan .after{margin-top:var(--s5)}
+.legend{display:inline-block;width:.9em;height:.9em;background:var(--accent-wash);border:1px solid var(--accent);vertical-align:-.1em;margin-right:4px;border-radius:2px}
+
+/* 低端价格战：每个单品一行，左边名称和价格，右边两根销量条（上 = 阶段 0，下 = 阶段 1） */
+.war{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:0 var(--s5);border-top:1px solid var(--ink);margin-top:var(--s3)}
+.war>div{padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.war .nm{font-weight:700}
+.war .nm small,.war .pr small{display:block;font-weight:400;color:var(--ink-3);font-size:var(--fs-xs)}
+.war .us{color:var(--accent)}
+.vb{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);line-height:1.4;margin-bottom:3px}
+.vb i{height:9px;border-radius:2px;background:var(--rule-2);flex:none}
+.vb.now i{background:var(--ink-2)}
+.us-row .vb.now i{background:var(--accent)}
+.vb.old{color:var(--ink-3)}
+.do{counter-reset:d;list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s6)}
+.do li{border-top:1px solid var(--ink);padding-top:var(--s3);margin:0}
+.do h3{margin:0 0 var(--s2)}
+.do p{font-size:15px;line-height:1.7;margin:0}
+#route td:first-child{white-space:nowrap;font-weight:700}
+.adopt{font-weight:700}
+@media (max-width:860px){.do{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .sheet .corner,.sheet .hd{display:none}
+  .sheet>div{padding:var(--s2) var(--s3)}
+  .sheet .lab{border-bottom:0;padding:var(--s5) 0 var(--s1);color:var(--ink);font-size:var(--fs-base);font-weight:700}
+  .sheet .cell::before{content:attr(data-o);display:block;font-size:var(--fs-xs);color:var(--ink-3);font-weight:600}
+  .sheet .cell.rec::before{color:var(--accent)}
+  .tabs{display:flex}
+  .tabs button{flex:1 1 auto;padding-inline:var(--s2)}
+  .war{gap:0 var(--s4)}
+}
+</style>
+</head>
+<body>
+<div class="page top"><a href="./">← 小组主页</a><span>第 2 轮 · 数据截至阶段 1 · 已填入平台，等 CEO 提交</span></div>
+
+<header class="page hero">
+<h1>第 2 轮建议：Aa_1 降价夺回低端，Ab_1 集中广告冲高端</h1>
+<p class="lede">第 1 轮我们掉到第 3。原因很具体：对手换便宜配方打价格战，Aa_1 不再是最便宜的。已定均衡版：Aa_1 也换成 1 级配方，出厂价 4.83 降到 3.60；省下的销售团队费用给 Ab_1 打广告；技术投 66，冲 11 级。</p>
+<p class="note">金额单位 RMB 百万，销量单位百万标准包，产量单位百万件（实际包装）。标「估算」的数来自推演模型，用来比较方案，不是预测。成本已换成决策页显示的真实值。方案由 Claude 起草，Codex 独立评审；Neon 本轮不可用，没有参与。</p>
+</header>
+<nav class="toc" aria-label="章节"><div class="page">
+<a href="#why">第 1 轮复盘</a><a href="#do">三件事</a><a href="#compare">方案对比</a><a href="#plans">完整决策表</a><a href="#check">提交前检查</a><a href="#route">后两轮路线</a><a href="#debate">评审分歧</a><a href="#unsure">拿不准的</a>
+</div></nav>
+
+<main class="page">
+
+<section class="sec first" id="why">
+<h2><span class="topic">第 1 轮复盘：</span>31.8 分，第 3 名，丢分在低端</h2>
+<div class="tbl"><table>
+<thead><tr><th>公司</th><th class="n">总分</th><th class="n">份额<small>和阶段 0 比</small></th><th class="n">净利</th><th class="n">花费</th><th class="n">技术</th></tr></thead>
+<tbody id="scoreT"></tbody></table></div>
+<p class="note">评分公式从系统数据反推，5 家全部对得上：（份额变化分 + 净利分）÷ 2，两项都按 5 家最低 0、最高 100 折算；累计花费每超出累计平均预算 1 个百分点，再扣 2 分。B 花到平均预算的 146%，扣了约 91 分，但后面少花就可能追回来，不能低估它。</p>
+
+<h3>低端：对手降价 18%–34%，Aa_1 销量掉了三分之一</h3>
+<div class="war" id="war"></div>
+<p class="note">横条是销量（百万标准包）：上面浅色是阶段 0，下面深色是阶段 1。净价是每标准包实际成交价。Aa_1 不缺货，铺货也没掉（加权分销 93% → 95%），输在价格。对手用的是 1 级技术、1–2 级原料，成本估算每标准包 1.2–1.5，我们是 2.47。</p>
+
+<h3>高端：BSOFE_1 配方没变，份额翻倍</h3>
+<p>它还是 T7/Q9，和 Ab_1 一样，价格却涨了 17%，份额从 4.87% 到 10.16%。变化在知名度（55% → 78%）、价值感知（31 → 40）和形象感知（42 → 51）。B 的广告总额从 116 加到 160，推断大部分压在了它身上（分单品的广告数据看不到）。我们的 Ab_1 知名度只有 52%。</p>
+<p>我们的 Ac 升级是成功的：份额 2.33% → 4.58%，零售商库存只剩 0.1–0.2 周，现在缺的是货。</p>
+</section>
+
+<section class="sec" id="do">
+<h2>本轮做三件事</h2>
+<ol class="do">
+<li><h3>Aa_1 换 1 级配方，出厂价降到 3.60</h3><p>零售价约 5.10，刚好低于 EOSAK_1 的 5.15。成本也跟着降到 1.35，每包毛利 2.25，和现在的 2.36 差不多。前三个细分 72%–92% 看价格，质量降级影响很小；同品牌的其他单品也不会被拖累（C 上轮这么做过）。</p></li>
+<li><h3>Ab_1 升 T9/Q11，广告从 30 加到 60</h3><p>照着 BSOFE_1 的打法做一个主打款，并涨价 16%。Ac 两款同步升 T9、加产量、涨价约 20%。9 级配方成本比上轮高约四成，不涨价每件反而赚得更少。后三个细分已占市场 51% 的销售额，比的是价值、形象和知名度。</p></li>
+<li><h3>技术投 66，第 3 轮用上 11 级</h3><p>系统给我们的估价是 +2 级 60，留一成余量。11 级能用 13 级原料，保质期多一期。B 已经 11 级、D 10 级，不投就会落后。</p></li>
+</ol>
+</section>
+
+<section class="sec" id="compare">
+<h2><span class="topic">方案对比：</span>均衡版的份额和利润最划算</h2>
+<div class="sheet" id="sheet"></div>
+<p class="note">色条两端是「偏差」和「偏好」两种情景，加粗的是中等情景；竖线是阶段 1 的实际值（份额 18.94%，净利 253.7）。情景同时改两件事：对手降价和升级的力度、经销商对 Aa_1 的接货量（上轮的 1.2 / 1.6 / 2.0 倍）。</p>
+<p>按第 1 轮的差距折算，1 个百分点份额约等于 49 净利。中等情景下，均衡版比稳健版多 2.4 个点、只少赚约 17，合算；进攻版再多 2.0 个点，却要少赚约 240，不合算。（稳健和进攻两版没有跟着真实成本重新定价，若采用还可以再优化。）这个折算率会随各家差距变化。</p>
+</section>
+
+<section class="sec" id="plans">
+<h2><span class="topic">完整决策表：</span>按页面字段照填</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="plan"></div>
+</section>
+
+<section class="sec" id="check">
+<h2><span class="topic">提交前检查：</span>真实成本和当初估的差多少</h2>
+<p>均衡版已经填进平台并自动保存。9 级配方比估算贵，所以最终版改了 4 格：</p>
+<div class="tbl stack"><table>
+<thead><tr><th>单品</th><th>估算成本</th><th>真实成本</th><th>最终怎么改</th></tr></thead>
+<tbody id="costT"></tbody></table></div>
+<ul style="margin-top:20px">
+<li><b>技术估价以报告为准。</b>决策页写的「+1 级 110、+2 级 190」写死在网页代码里，不随公司和轮次变。按我们现状算的估价在「盈利变化」报告里，是 25 和 60。上轮报告写 100，我们和 E 投 110 都升了 2 级。66 升 2 级大概率能成，但结果也受别家投入影响，不是保证。</li>
+<li>Aa_1、Aa_3、Ab_1 要<b>勾选「重新定价工厂库存」</b>。不勾的话，Aa_1 工厂里的 77 仍按 4.83 卖。</li>
+<li>6 个单品都不勾「停止运营」；不做促销，促销周不用勾。</li>
+<li>提交前看一眼页面顶部：剩余可用预算 1600，剩余正常产能 45，加班产能 153 没动用。</li>
+<li>Aa_2 库存里约 30 是阶段 0 生产的，本轮末到期。上轮卖了 37，正常能卖完，所以只补产 30 件小包装。</li>
+</ul>
+</section>
+
+<section class="sec" id="route">
+<h2><span class="topic">后两轮路线：</span>第 4 轮不能只顾收割利润</h2>
+<p>原计划第 4 轮把广告和销售团队收缩约 25%。现在看到的评分，份额分是「当期份额减阶段 0 份额」。份额占总分的一半，如果最终只看第 4 轮末的份额，<b>最后一轮丢掉的份额就没有机会补回来</b>。所以我建议改掉原计划。目前只有一期数据，是否只看期末，要等第 2 轮结果验证。</p>
+<div class="tbl stack"><table>
+<thead><tr><th>轮次</th><th>预算</th><th>重点</th></tr></thead>
+<tbody>
+<tr><td data-label="轮次">第 2 轮</td><td data-label="预算">约 575</td><td data-label="重点">夺回低端，Ab_1 做成主打款，技术冲 11 级</td></tr>
+<tr><td data-label="轮次">第 3 轮</td><td data-label="预算">650–750</td><td data-label="重点">Ab_1、Ac 升 T11/Q13；不再投技术；按实际销量调 Aa_1 的价格和产量，产能利用率保持 90% 以上，争取自动扩产</td></tr>
+<tr><td data-label="轮次">第 4 轮</td><td data-label="预算">600–700</td><td data-label="重点">技术和效率归零；广告和价格继续保份额，低端可再降一次价，对手来不及反应；清空库存</td></tr>
+</tbody></table></div>
+<p class="note">总预算 2630，已花 583.4。三轮合计别超过 2046.6，超支按每 1 个百分点扣 2 分。</p>
+</section>
+
+<section class="sec" id="debate">
+<h2><span class="topic">评审分歧：</span>Codex 说中了一个漏洞，方案因此改了 5 处</h2>
+<p>我的初稿默认消费者要多少、经销商就会订多少，推出 Aa_1 出货 357，是上轮的 2.1 倍。Codex 指出这没有依据。核对数据后它是对的：上轮对手降价约两到三成的 5 个单品里，4 个的经销商订货增加了 44%–103%（DOREX_2 被产量卡住，只多了 3%），翻倍已经接近上限。我把接货上限加进模型重算，净利的中等情景从 523 降到约 410（换上真实成本并提价后约 395），价格、产量和起订量也跟着调整。</p>
+<div class="tbl stack"><table id="debateT"></table></div>
+</section>
+
+<section class="sec" id="unsure">
+<h2>拿不准的地方</h2>
+<ul>
+<li><b>对手会不会继续降价。</b>影响最大。如果低端再降一轮，份额估算只有 21% 左右，净利不到 230。</li>
+<li><b>经销商能接多少 Aa_1。</b>接不住的货留在工厂，1 级配方成本低、能放三期，第 3 轮少产就能消化。</li>
+<li><b>Ab_1 的广告效果。</b>知名度从 52% 升到 62% 是假设。如果第 2 轮后涨不到 57%，第 3 轮就停止加码，转投 Ac。</li>
+<li><b>销售团队砍到 108 有没有后遗症。</b>D、E、C 上轮砍到 60–70，铺货几乎没掉；但手册说它有延续效果，副作用可能晚一期出现，所以只砍约四分之一。</li>
+<li><b>推演模型本身。</b>倒推阶段 0→1，单品平均误差 22，直接假设「不变」的误差是 34；而且系数用到了同一批数据，真实误差会更大。</li>
+</ul>
+</section>
+<div class="foot">数据来自平台阶段 1 报告（2026-12-10 抓取，12-14 核对当前为决策阶段 2）。页面更新于 2026-12-14。</div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SC=[['E',59.7,'19.77%','+0.46',379.9,588.5,9],['D',58.4,'21.00%','−1.43',462.9,603.9,10],['A（我们）',31.8,'18.94%','−1.12',253.7,583.4,9],['C',3.8,'15.24%','−2.68',126.1,474.1,7],['B',-41.2,'25.04%','+4.78',98.2,957.2,11]];
+$('scoreT').innerHTML=SC.map(r=>`<tr${r[0][0]==='A'?' class="us"':''}><td>${r[0]}</td><td class="n">${String(r[1]).replace('-','−')}</td><td class="n">${r[2]}<small>${r[3]}</small></td><td class="n">${r[4]}</td><td class="n">${r[5]}</td><td class="n">${r[6]}</td></tr>`).join('');
+
+const W=[['EOSAK_1',6.77,5.15,151,220,63],['BJUNE_1',6.55,4.35,49,157,15],['DOREX_2',7.19,5.90,79,124,6],['EOSAK_2',7.78,6.27,49,113,0],['DOREX_1',7.10,5.25,46,112,18],['Aa_1（我们）',6.48,6.61,193,127,0]];
+$('war').innerHTML=W.map(w=>{const u=w[0][0]==='A'&&w[0][1]==='a';const d=Math.round((w[2]/w[1]-1)*100);
+return `<div class="nm${u?' us':''}">${w[0]}${w[5]?`<small>还缺货 ${w[5]}</small>`:''}</div><div class="pr">${w[1].toFixed(2)} → <b>${w[2].toFixed(2)}</b><small>净价 ${d>0?'+':'−'}${Math.abs(d)}%</small></div><div class="${u?'us-row':''}"><div class="vb old"><i style="width:${w[3]/220*72}%"></i>${w[3]}</div><div class="vb now"><i style="width:${w[4]/220*72}%"></i><b>${w[4]}</b></div></div>`}).join('');
+
+const SK=['Aa_1','Aa_2','Aa_3','Ab_1','Ac_1','Ac_2'],PACK=['标准','小','标准','大','标准','标准'];
+const P1={sf:[72,28,42],tc:110,ef:0,T:[4,4,4,7,7,7],Q:[4,6,5,9,8,9],prod:[255,0,102,20,35,16],price:[4.83,3.07,5.08,17.63,7.20,7.70],rp:['否','否','否','否','否','否'],ad:[22,10,18,30,25,20],seg:[1,2,3,5,4,6],promo:[0,8,0,0,0,0],wk:['','第 1–6 周','','','',''],mo:[220,0,0,0,0,0],disc:[1,2,0,0,0,0],trade:[28,15,26,25,22,18],reb:[2,3,2,2,2,2]};
+const SEG={1:'1 价格敏感',2:'2 虚荣',3:'3 适中',4:'4 享受生活',5:'5 追求极致',6:'6 实用'};
+const com={ef:0,seg:[1,2,3,5,4,6],promo:[0,0,0,0,0,0],wk:['','','','','',''],rp:['是','否','是','是','否','否'],T:[1,4,4,9,9,9],Q:[1,6,5,11,10,11],reb:[2,2,2,2,2,2]};
+const O=[
+{...com,id:'steady',name:'稳健版',sub:'先保利润',share:[18.9,21.2,23.3],profit:[235,412,468],spend:469,tech:'30（冲 +1 级到 10）',
+ sf:[48,26,32],tc:30,prod:[200,30,20,30,54,34],price:[3.80,3.07,4.80,18.80,8.00,8.60],ad:[16,5,10,42,28,22],mo:[190,0,0,0,0,0],disc:[2,0,0,1,1,1],trade:[20,8,14,24,20,18],cap:383,fixed:363,
+ logic:['Aa_1 同样换 1 级配方，但只降到 3.80（零售约 5.39），比 EOSAK_1 略贵，靠知名度和铺货守份额。','Ab_1 广告只加到 42，产量跟着收紧。','技术投 30，冲 10 级。'],
+ gain:'三个方案里利润最高、花钱最少。',risk:['对手再降价时，份额可能停在 19% 左右，基本没有追回来。','B 第 3 轮能用 13 级原料，我们只能用到 12 级。','产能利用率只有 75%，拿不到自动扩产。']},
+{...com,id:'balanced',name:'均衡版',sub:'已定，等提交',Q:[1,6,5,11,10,10],share:[21.2,23.6,26.0],profit:[227,395,555],spend:575,tech:'66（冲 +2 级到 11）',
+ sf:[48,28,32],tc:66,prod:[260,30,20,36,60,38],price:[3.60,3.07,4.70,20.50,8.80,9.20],ad:[18,5,10,60,35,27],mo:[220,0,0,34,52,32],disc:[2,0,0,2,2,2],trade:[24,8,14,28,23,20],cap:465,fixed:446,
+ logic:['Aa_1 定 3.60：按经销商接得住的量算，降到 3.50 多不了多少份额，净利却少 20–30；定 3.70 就比 EOSAK_1 贵了。','Aa_1 起订量 220：经销商自己订到约 187 就会自动补到 220，只要比上轮（167）多 12%。','Ab_1 广告翻倍，是本轮最大的一笔加码。销售团队从 142 降到 108，正好补上。','Aa_3 工厂还有 52，只产 20，并小幅降价消化库存。','产能利用率 91%。连续两轮超过 90%，第 4 轮产能会自动上调。'],
+ gain:'中等情景下份额回到 23.6%，重新超过阶段 0 的 20.06%；净利约 395，比上轮多约 140。',risk:['经销商接货不足时，低端的货会压在工厂，净利可能低于上轮。','Ab_1 的广告效果没有自己的数据验证过。','高端涨价会拉低一点价值感知，模型没算这一点。']},
+{...com,id:'aggressive',name:'进攻版',sub:'全力抢份额',share:[22.9,25.6,28.2],profit:[12,155,294],spend:728,tech:'110（给 11 级多留余量）',
+ sf:[56,34,36],tc:110,prod:[330,30,20,44,66,42],price:[3.30,3.07,4.60,19.60,8.20,8.80],ad:[22,5,10,90,40,32],mo:[260,0,0,40,56,36],disc:[3,0,0,3,3,3],trade:[30,8,14,34,26,23],cap:561,fixed:570,
+ logic:['Aa_1 降到 3.30（零售约 4.68），产 330，需要加班约 51。','Ab_1 广告加到 90，正面对抗 BSOFE_1。','技术投 110，防止对手大额投入挤占。'],
+ gain:'份额上限最高，中等情景约 25.6%。',risk:['经销商接不住时，净利可能接近 0，利润分垫底。','低价先把价格战打到底，后两轮没有降价空间。','花费 728 超过每轮平均预算，后两轮平均只剩约 660。']}
+];
+const REC='balanced',pct=(v,a,b)=>((v-a)/(b-a)*100).toFixed(1)+'%';
+const range=(r,a,b,base,u)=>`<div class="rb" role="img" aria-label="${r[0]} 到 ${r[2]}，中等 ${r[1]}"><i style="left:${pct(r[0],a,b)};width:${pct(r[2]-r[0],0,b-a)}"></i><b style="left:${pct(base,a,b)}"></b></div><span class="rv">${r[0]} – ${r[2]}${u}，中等 <em>${r[1]}${u}</em></span>`;
+const rows=[['第 2 轮份额（估算）',o=>range(o.share,16,30,18.94,'%')],['第 2 轮净利（估算）',o=>range(o.profit,0,650,253.7,'')],['第 2 轮花费（估算）',o=>`约 ${o.spend}`],['Aa_1 出厂价 / 产量',o=>`${o.price[0].toFixed(2)} / ${o.prod[0]}`],['Ab_1 广告',o=>o.ad[3]],['技术投资',o=>o.tech],['主要风险',o=>`<span class="mute">${o.risk[0]}</span>`]];
+$('sheet').innerHTML='<div class="corner"></div>'+O.map(o=>`<div class="hd ${o.id===REC?'rec':''}">${o.name}${o.id===REC?'<span class="tag">推荐</span>':''}<small>${o.sub}</small></div>`).join('')+rows.map(([l,f])=>`<div class="lab">${l}</div>`+O.map(o=>`<div class="cell ${o.id===REC?'rec':''}" data-o="${o.name}">${f(o)}</div>`).join('')).join('');
+
+const fmt=v=>typeof v==='number'?String(+v.toFixed(2)):v;
+function cell(v,p,k){
+ const show=x=>k==='seg'?SEG[x]:k==='pct'?fmt(x)+'%':k==='price'?x.toFixed(2):(x===''?'不勾':fmt(x));
+ const chg=String(v)!==String(p);
+ return `<td class="${k==='seg'?'':'n'} ${chg?'chg':''}">${show(v)}${chg?`<small>上轮 ${show(p)}</small>`:''}</td>`;
+}
+function plan(id){
+ const o=O.find(x=>x.id===id),left=2046.6-o.spend;
+ const F=[['生产技术','T'],['原料质量','Q'],['产量（百万件）','prod'],['出厂价（元）','price','price'],['重新定价工厂库存','rp'],['广告','ad'],['目标细分市场','seg','seg'],['促销','promo'],['促销日程','wk'],['经销商最低订货量','mo'],['经销商进货折扣率','disc','pct'],['零售终端费用','trade'],['额外零售终端返利','reb','pct']];
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ $('plan').innerHTML=`<div class="kpi"><div>本轮花费（估算）<strong>约 ${o.spend}</strong><span class="mute">固定 ${o.fixed} + 返利和折扣约 ${o.spend-o.fixed}</span></div><div>产能（标准包）<strong>${o.cap} / 510</strong><span class="mute">利用率 ${Math.round(o.cap/5.1)}%，${o.cap>510?'加班 '+(o.cap-510):'不加班'}</span></div><div>之后剩余预算（估算）<strong>约 ${Math.round(left)}</strong><span class="mute">后两轮平均约 ${Math.round(left/2)}</span></div></div>
+ <div class="grid2"><div><h3>一、公司层面</h3><table class="mini"><tbody><tr><td>生产效率的投资</td>${cell(o.ef,P1.ef)}</tr><tr><td>生产技术的投资</td>${cell(o.tc,P1.tc)}</tr></tbody></table></div>
+ <div><h3>二、品牌销售团队预算（合计 ${sum(o.sf)}）</h3><table class="mini"><tbody>${['Aa','Ab','Ac'].map((b,i)=>`<tr><td>${b}</td>${cell(o.sf[i],P1.sf[i])}</tr>`).join('')}</tbody></table></div></div>
+ <h3 class="sku-h"><span class="legend" aria-hidden="true"></span>三、单品逐列（红底 = 和上轮不同）</h3><div class="tbl sticky sku"><table><thead><tr><th>字段</th>${SK.map((s,i)=>`<th class="n">${s}<small>${PACK[i]}包装</small></th>`).join('')}</tr></thead><tbody><tr><td>是否停止运营</td>${SK.map(()=>'<td class="n">否</td>').join('')}</tr>${F.map(([l,k,t])=>`<tr><td>${l}</td>${SK.map((_,i)=>cell(o[k][i],P1[k][i],t)).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="grid2 after"><div><h3>为什么这么填</h3><ul>${o.logic.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>收益</h3><p>${o.gain}</p><h3>风险</h3><ul>${o.risk.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===o.id));
+}
+$('tabs').innerHTML=O.map(o=>`<button role="tab" id="tab-${o.id}" data-id="${o.id}">${o.name}${o.id===REC?'（推荐）':''}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#'+b.dataset.id);plan(b.dataset.id);});
+const fromHash=()=>{const id=location.hash.slice(1);if(O.some(o=>o.id===id)){plan(id);$('plans').scrollIntoView();}};
+plan(REC);window.addEventListener('hashchange',fromHash);fromHash();
+
+const C=[['Aa_1（T1/Q1）','1.45','1.35','不改，3.60'],['Ab_1（T9/Q11，大包装）','11.5','12.69','出厂价 19.20 → 20.50'],['Ac_1（T9/Q10）','5.45','6.16','出厂价 8.20 → 8.80'],['Ac_2（T9）','5.75','6.45（Q10）；Q11 是 6.77','原料 11 → 10，出厂价 8.80 → 9.20']];
+$('costT').innerHTML=C.map(r=>`<tr><td data-label="单品">${r[0]}</td><td data-label="估算成本">${r[1]}</td><td data-label="真实成本">${r[2]}</td><td data-label="最终怎么改">${r[3]}</td></tr>`).join('');
+
+const DH=['项目','Claude 初稿','Codex','最终采纳（均衡版）'];
+const D=[['Aa_1 出厂价','3.50','3.55','3.60：加入接货上限后，更低的价格多不了份额'],['Aa_1 产量','280','260','260'],['Aa_1 起订量 / 折扣','260 / 3%','190 / 2%','220 / 2%'],['技术投资','70','60','66：上轮多投一成升级成功，照此办理'],['销售团队','100','116','108：取中间'],['Ab_1 广告 60、Ac 升 T9 并涨价','主张','同意','保留；真实成本偏高，涨价幅度加大'],['效率投资','0','0','0：升 2 点要 120，剩两轮难回本'],['第 2 轮预期','份额 25.6%，净利 523','份额约 23%，净利 350–400','份额 23.6%，净利约 395（中等情景）']];
+$('debateT').innerHTML=`<thead><tr>${DH.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${D.map(r=>`<tr>${r.map((c,i)=>`<td data-label="${DH[i]}"${i===3?' class="adopt"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+</script>
+</body>
+</html>
